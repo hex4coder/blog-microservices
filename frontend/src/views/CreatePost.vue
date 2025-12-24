@@ -11,6 +11,13 @@
                 v-model="title"
                 required
               ></v-text-field>
+              <v-file-input
+                v-model="files"
+                label="Images"
+                multiple
+                accept="image/*"
+                prepend-icon="mdi-camera"
+              ></v-file-input>
               <div class="mb-4">
                 <label class="v-label">Content</label>
                 <QuillEditor theme="snow" v-model:content="content" contentType="html" toolbar="full" />
@@ -22,7 +29,7 @@
           </v-card-text>
           <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn color="primary" @click="createPost">Publish</v-btn>
+            <v-btn color="primary" @click="createPost" prepend-icon="mdi-check">Publish</v-btn>
           </v-card-actions>
         </v-card>
       </v-col>
@@ -40,14 +47,33 @@ export default {
     const title = ref('')
     const content = ref('')
     const error = ref('')
+    const files = ref([])
     const router = useRouter()
 
     const createPost = async () => {
       try {
         const token = localStorage.getItem('token')
+        let imageUrls = []
+
+        if (files.value.length > 0) {
+          const formData = new FormData()
+          for (let i = 0; i < files.value.length; i++) {
+            formData.append('images', files.value[i])
+          }
+
+          const uploadRes = await axios.post('http://localhost:3003/posts/upload', formData, {
+            headers: {
+              Authorization: `Bearer ${token}`,
+              'Content-Type': 'multipart/form-data'
+            }
+          })
+          imageUrls = uploadRes.data.images
+        }
+
         await axios.post('http://localhost:3003/posts', {
           title: title.value,
-          content: content.value
+          content: content.value,
+          images: imageUrls
         }, {
           headers: {
             Authorization: `Bearer ${token}`
@@ -59,7 +85,7 @@ export default {
       }
     }
 
-    return { title, content, createPost, error }
+    return { title, content, files, createPost, error }
   }
 }
 </script>

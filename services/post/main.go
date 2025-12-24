@@ -30,6 +30,7 @@ func main() {
 
 	r := gin.Default()
 	handler.RegisterRoutes(r)
+	r.Static("/uploads", "./uploads")
 
 	port := os.Getenv("PORT")
 	if port == "" {

@@ -17,12 +17,12 @@
               ></v-text-field>
 
               <v-text-field
-                label="Username (Not used in backend but good for UX? Actually backend only takes email/pass)"
+                label="Username"
                 name="username"
                 prepend-icon="mdi-account"
                 type="text"
                 v-model="username"
-                v-if="false"
+                required
               ></v-text-field>
 
               <v-text-field
@@ -41,7 +41,7 @@
           </v-card-text>
           <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn color="primary" @click="register">Register</v-btn>
+            <v-btn color="primary" @click="register" prepend-icon="mdi-account-plus">Register</v-btn>
           </v-card-actions>
         </v-card>
       </v-col>
@@ -65,6 +65,7 @@ export default {
     const register = async () => {
       try {
         await axios.post('http://localhost:3003/auth/register', {
+          username: username.value,
           email: email.value,
           password: password.value
         })

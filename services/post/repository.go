@@ -7,6 +7,7 @@ type Repository interface {
 	GetPosts() ([]Post, error)
 	GetPostByID(id uint) (*Post, error)
 	UpdatePost(post *Post) error
+	DeletePost(id uint) error
 }
 
 type repository struct {
@@ -35,4 +36,8 @@ func (r *repository) GetPostByID(id uint) (*Post, error) {
 
 func (r *repository) UpdatePost(post *Post) error {
 	return r.db.Save(post).Error
+}
+
+func (r *repository) DeletePost(id uint) error {
+	return r.db.Delete(&Post{}, id).Error
 }

@@ -16,6 +16,7 @@ func NewHandler(repo Repository) *Handler {
 }
 
 type RegisterRequest struct {
+	Username string `json:"username" binding:"required"`
 	Email    string `json:"email" binding:"required,email"`
 	Password string `json:"password" binding:"required,min=6"`
 }
@@ -43,6 +44,7 @@ func (h *Handler) Register(c *gin.Context) {
 	}
 
 	user := &User{
+		Username: req.Username,
 		Email:    req.Email,
 		Password: req.Password, // In production, hash this!
 	}
@@ -72,7 +74,7 @@ func (h *Handler) Login(c *gin.Context) {
 		return
 	}
 
-	token, err := utils.GenerateToken(user.ID)
+	token, err := utils.GenerateToken(user.ID, user.Username, user.Email)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to generate token"})
 		return

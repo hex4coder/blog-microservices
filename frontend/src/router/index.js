@@ -25,6 +25,11 @@ const routes = [
         path: '/edit-post/:id',
         name: 'EditPost',
         component: () => import('../views/EditPost.vue')
+    },
+    {
+        path: '/posts/:id',
+        name: 'PostDetail',
+        component: () => import('../views/PostDetail.vue')
     }
 ]
 

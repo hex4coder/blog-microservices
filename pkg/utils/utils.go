@@ -15,10 +15,12 @@ func init() {
 	}
 }
 
-func GenerateToken(userId uint) (string, error) {
+func GenerateToken(userId uint, username string, email string) (string, error) {
 	claims := jwt.MapClaims{
-		"user_id": userId,
-		"exp":     time.Now().Add(time.Hour * 24).Unix(),
+		"user_id":  userId,
+		"username": username,
+		"email":    email,
+		"exp":      time.Now().Add(time.Hour * 24).Unix(),
 	}
 
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)

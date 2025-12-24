@@ -35,4 +35,4 @@ clean:
 # Run with Docker Compose
 run:
 	@echo "Starting services with Docker Compose..."
-	docker compose up -d --build --force-recreate
+	docker compose up -d --build
