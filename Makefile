@@ -29,9 +29,10 @@ test:
 # Clean build artifacts
 clean:
 	@echo "Cleaning..."
+	docker compose down -v
 	rm -rf $(BINARY_DIR)
 
 # Run with Docker Compose
 run:
 	@echo "Starting services with Docker Compose..."
-	docker compose up --build
+	docker compose up -d --build --force-recreate

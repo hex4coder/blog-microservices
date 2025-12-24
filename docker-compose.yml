@@ -88,5 +88,16 @@ services:
       mysql:
         condition: service_healthy
 
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: blog_frontend
+    restart: always
+    ports:
+      - "3000:80"
+    depends_on:
+      - gateway-service
+
 volumes:
   mysql_data:
